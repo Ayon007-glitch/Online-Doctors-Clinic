@@ -1,0 +1,46 @@
+# Java build files
+**/target/
+
+# React dependencies and builds
+**/node_modules/
+**/dist/
+
+# Private configuration
+**/application.properties
+**/application.yml
+**/application.yaml
+**/.env
+**/.env.*
+
+# Uploaded documents and images
+**/uploads/
+
+# IDE files
+**/.idea/
+**/.vscode/
+
+# Logs
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Private clinic documents and images
+/clinic_1.png
+/degree_1.webp
+/degree_2
+/degree_3.jpg
+/doc_pic.jpg
+/doc_pic2
+/doc_pic3.jpg
+/doc_pic4.jpg
+/doc_pic5_m.jpg
+/doc_pic6_m.webp
+/doc_pic7_m.webp
+/doc_pic8_m.jpg
+/id_1.webp
+/id_3.jpg
+/id_4.jpg
+/id_5

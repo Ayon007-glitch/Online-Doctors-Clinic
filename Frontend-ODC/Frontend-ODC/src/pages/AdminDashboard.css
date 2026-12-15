@@ -1,0 +1,123 @@
+.admin-dashboard{
+
+    background:#f5f9ff;
+    min-height:100vh;
+    padding:50px 0;
+
+}
+
+.dashboard-header{
+
+    margin-bottom:40px;
+
+}
+
+.dashboard-header h1{
+
+    font-size:42px;
+    font-weight:700;
+    color:#222;
+
+}
+
+.dashboard-header p{
+
+    color:#666;
+    font-size:18px;
+
+}
+
+.dashboard-card{
+
+    background:white;
+    border-radius:18px;
+    padding:35px 25px;
+    text-align:center;
+    box-shadow:0 15px 35px rgba(0,0,0,.08);
+    transition:.3s;
+
+}
+
+.dashboard-card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+.dashboard-icon{
+
+    font-size:45px;
+    color:#0d6efd;
+    margin-bottom:15px;
+
+}
+
+.dashboard-card h2{
+
+    font-size:40px;
+    font-weight:700;
+    margin-bottom:10px;
+
+}
+
+.dashboard-card span{
+
+    color:#666;
+    font-size:17px;
+
+}
+
+.quick-actions{
+
+    margin-top:60px;
+
+}
+
+.quick-actions h3{
+
+    font-weight:700;
+    margin-bottom:25px;
+
+}
+
+.action-card{
+
+    display:flex;
+    align-items:center;
+    gap:20px;
+    background:white;
+    padding:28px;
+    border-radius:18px;
+    text-decoration:none;
+    color:#222;
+    box-shadow:0 15px 35px rgba(0,0,0,.08);
+    transition:.3s;
+
+}
+
+.action-card:hover{
+
+    transform:translateY(-6px);
+    color:#222;
+
+}
+
+.action-icon{
+
+    font-size:42px;
+    color:#0d6efd;
+}
+
+.action-card h5{
+
+    font-weight:700;
+    margin-bottom:8px;
+
+}
+
+.action-card p{
+
+    margin:0;
+    color:#666;
+
+}

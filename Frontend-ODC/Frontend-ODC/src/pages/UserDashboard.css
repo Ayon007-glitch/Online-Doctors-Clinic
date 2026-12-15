@@ -1,0 +1,274 @@
+/* ==================================
+   USER DASHBOARD
+================================== */
+
+.patient-dashboard{
+    max-width:1350px;
+    margin:40px auto;
+    padding:0 20px;
+}
+
+/* ==================================
+   HERO SECTION
+================================== */
+
+.patient-hero{
+    background:linear-gradient(135deg,#0d6efd,#4ea2ff);
+    border-radius:24px;
+    padding:45px 50px;
+    color:#fff;
+    margin-bottom:55px;
+    box-shadow:0 18px 40px rgba(13,110,253,.20);
+}
+
+.hero-content{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:30px;
+}
+
+.patient-hero h1{
+    font-size:46px;
+    font-weight:700;
+    margin-bottom:15px;
+}
+
+.user-name{
+    color:#fff;
+}
+
+.patient-email{
+    display:inline-block;
+    padding:10px 22px;
+    border-radius:30px;
+    background:rgba(255,255,255,.18);
+    backdrop-filter:blur(10px);
+    margin-bottom:18px;
+    font-weight:600;
+}
+
+.patient-hero p{
+    font-size:17px;
+    max-width:620px;
+    line-height:1.8;
+}
+
+.logout-btn{
+    background:#fff;
+    color:#0d6efd;
+    border:none;
+    border-radius:50px;
+    padding:14px 32px;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.3s;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.logout-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 25px rgba(0,0,0,.18);
+}
+
+/* ==================================
+   QUICK ACTIONS
+================================== */
+
+.quick-actions{
+    text-align:center;
+}
+
+.quick-actions h2{
+    font-size:40px;
+    font-weight:700;
+    margin-bottom:8px;
+}
+
+.quick-actions p{
+    color:#777;
+    margin-bottom:35px;
+    font-size:17px;
+}
+
+/* ==================================
+   GRID
+================================== */
+
+.dashboard-grid{
+    display:flex;
+    justify-content:center;
+    gap:22px;
+    flex-wrap:wrap;
+}
+
+/* ==================================
+   CARD
+================================== */
+
+.dashboard-card{
+    width:210px;
+    height:150px;
+
+    background:#fff;
+    border-radius:18px;
+
+    text-decoration:none;
+    color:#222;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    transition:.30s;
+
+    border:1px solid #edf2f7;
+
+    box-shadow:0 8px 22px rgba(0,0,0,.06);
+}
+
+.dashboard-card:hover{
+
+    transform:translateY(-8px);
+
+    border-color:#0d6efd;
+
+    box-shadow:0 18px 35px rgba(13,110,253,.18);
+
+    color:#0d6efd;
+
+}
+
+/* ==================================
+   ICON
+================================== */
+
+.card-icon{
+
+    font-size:32px;
+
+    color:#0d6efd;
+
+    margin-bottom:18px;
+
+    transition:.30s;
+
+}
+
+.dashboard-card:hover .card-icon{
+
+    transform:scale(1.15);
+
+}
+
+/* ==================================
+   TITLE
+================================== */
+
+.dashboard-card h4{
+
+    margin:0;
+
+    font-size:21px;
+
+    font-weight:600;
+
+    line-height:1.4;
+
+    text-align:center;
+
+}
+
+/* ==================================
+   RESPONSIVE
+================================== */
+
+@media(max-width:1200px){
+
+    .dashboard-grid{
+
+        justify-content:center;
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    .patient-dashboard{
+
+        margin:25px auto;
+
+    }
+
+    .hero-content{
+
+        flex-direction:column;
+
+        text-align:center;
+
+    }
+
+    .patient-hero{
+
+        padding:35px 25px;
+
+    }
+
+    .patient-hero h1{
+
+        font-size:34px;
+
+    }
+
+    .patient-hero p{
+
+        font-size:16px;
+
+    }
+
+    .logout-btn{
+
+        width:100%;
+
+        justify-content:center;
+
+    }
+
+    .dashboard-card{
+
+        width:180px;
+
+        height:140px;
+
+    }
+
+}
+
+@media(max-width:576px){
+
+    .dashboard-grid{
+
+        gap:18px;
+
+    }
+
+    .dashboard-card{
+
+        width:100%;
+
+        height:120px;
+
+    }
+
+    .quick-actions h2{
+
+        font-size:30px;
+
+    }
+
+}

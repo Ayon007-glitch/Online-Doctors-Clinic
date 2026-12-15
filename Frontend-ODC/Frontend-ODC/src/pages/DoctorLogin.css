@@ -1,0 +1,136 @@
+.doctor-login-page{
+    min-height:90vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#f8fbff;
+    padding:60px 20px;
+}
+
+.doctor-login-container{
+    max-width:1150px;
+    width:100%;
+    background:#fff;
+    border-radius:25px;
+    overflow:hidden;
+    box-shadow:0 20px 50px rgba(0,0,0,.12);
+}
+
+.doctor-login-left{
+    background:linear-gradient(135deg,#0d6efd,#4fa4ff);
+    color:white;
+    padding:70px 50px;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.doctor-login-left h1{
+    font-size:42px;
+    font-weight:700;
+    margin-bottom:20px;
+}
+
+.doctor-login-left p{
+    font-size:18px;
+    line-height:1.8;
+    opacity:.95;
+}
+
+.doctor-login-left img{
+    width:100%;
+    max-width:420px;
+    margin:40px auto 0;
+    display:block;
+}
+
+.doctor-login-right{
+    padding:70px 60px;
+}
+
+.doctor-login-right h2{
+    font-size:36px;
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+.doctor-login-right p{
+    color:#777;
+    margin-bottom:35px;
+}
+
+.input-box{
+    position:relative;
+    margin-bottom:22px;
+}
+
+.input-box i,
+.input-box svg{
+    position:absolute;
+    left:18px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#0d6efd;
+    font-size:18px;
+    z-index:10;
+    pointer-events:none;
+}
+
+.input-box input{
+    width:100%;
+    height:58px;
+    border:1px solid #ddd;
+    border-radius:12px;
+    padding:0 18px 0 52px;
+    font-size:17px;
+    transition:.3s;
+}
+.input-box input:focus{
+    border-color:#0d6efd;
+    outline:none;
+    box-shadow:0 0 0 3px rgba(13,110,253,.15);
+}
+
+.doctor-login-btn{
+    width:100%;
+    height:58px;
+    border:none;
+    border-radius:12px;
+    background:#0d6efd;
+    color:white;
+    font-size:18px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.doctor-login-btn:hover{
+    background:#0b5ed7;
+}
+
+.login-links{
+    margin-top:25px;
+    text-align:center;
+}
+
+.login-links a{
+    color:#0d6efd;
+    font-weight:600;
+    text-decoration:none;
+}
+
+.login-links a:hover{
+    text-decoration:underline;
+}
+
+@media(max-width:992px){
+
+.doctor-login-left{
+display:none;
+}
+
+.doctor-login-right{
+padding:50px 30px;
+}
+
+}

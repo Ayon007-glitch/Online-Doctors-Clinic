@@ -1,0 +1,93 @@
+.portal{
+
+    padding:90px 0;
+
+    background:#f8fbff;
+
+}
+
+.portal-title{
+
+    font-size:42px;
+
+    font-weight:700;
+
+    margin-bottom:10px;
+
+}
+
+.portal-subtitle{
+
+    color:#777;
+
+    font-size:18px;
+
+}
+
+.portal-card{
+
+    background:white;
+
+    padding:40px 30px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+    transition:.35s;
+
+    height:100%;
+
+}
+
+.portal-card:hover{
+
+    transform:translateY(-10px);
+
+}
+
+.portal-icon{
+
+    font-size:55px;
+
+    margin-bottom:20px;
+
+}
+
+.patient{
+
+    color:#0d6efd;
+
+}
+
+.doctor{
+
+    color:#198754;
+
+}
+
+.admin{
+
+    color:#212529;
+
+}
+
+.portal-card h3{
+
+    font-weight:700;
+
+    margin-bottom:15px;
+
+}
+
+.portal-card p{
+
+    color:#666;
+
+    min-height:70px;
+
+    margin-bottom:25px;
+
+}

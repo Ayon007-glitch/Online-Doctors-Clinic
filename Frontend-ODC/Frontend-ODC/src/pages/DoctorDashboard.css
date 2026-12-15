@@ -1,0 +1,205 @@
+.doctor-dashboard-page {
+
+    max-width: 1300px;
+    margin: 50px auto;
+    padding: 20px;
+
+}
+
+.doctor-header {
+
+    background: linear-gradient(135deg, #0d6efd, #4aa3ff);
+    color: white;
+    border-radius: 20px;
+    padding: 40px 50px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    box-shadow: 0 15px 40px rgba(0, 0, 0, .12);
+
+}
+
+.doctor-header h1 {
+
+    font-size: 38px;
+    font-weight: 700;
+
+}
+
+.doctor-header p {
+
+    font-size: 18px;
+    opacity: .95;
+    margin-top: 10px;
+
+}
+
+.doctor-avatar {
+
+    width: 120px;
+    height: 120px;
+
+    border-radius: 50%;
+    background: white;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+.doctor-avatar i {
+
+    font-size: 55px;
+    color: #0d6efd;
+
+}
+
+.doctor-card {
+
+    background: white;
+    border-radius: 18px;
+    text-align: center;
+    padding: 35px 20px;
+    transition: .3s;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+
+}
+
+.doctor-card:hover {
+
+    transform: translateY(-8px);
+
+}
+
+.doctor-card i {
+
+    font-size: 45px;
+    margin-bottom: 18px;
+
+}
+
+.doctor-card h2 {
+
+    font-size: 38px;
+    font-weight: 700;
+
+}
+
+.doctor-card span {
+
+    color: #666;
+    font-size: 17px;
+
+}
+
+
+/* Colors */
+
+.total i {
+
+    color: #0d6efd;
+
+}
+
+.pending i {
+
+    color: #ffc107;
+
+}
+
+.accepted i {
+
+    color: #28a745;
+
+}
+
+.rejected i {
+
+    color: #dc3545;
+
+}
+
+
+/* Quick Actions */
+
+.doctor-actions {
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+
+    margin-top: 40px;
+
+}
+
+.doctor-action-btn {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    background: #0d6efd;
+    color: white;
+
+    text-decoration: none;
+
+    padding: 16px 40px;
+
+    border-radius: 12px;
+
+    font-size: 18px;
+    font-weight: 600;
+
+    transition: .3s;
+
+}
+
+.doctor-action-btn:hover {
+
+    background: #0b5ed7;
+    color: white;
+
+    transform: translateY(-3px);
+
+}
+
+
+/* Mobile */
+
+@media (max-width: 768px) {
+
+    .doctor-header {
+
+        flex-direction: column;
+        text-align: center;
+        gap: 25px;
+
+    }
+
+    .doctor-header h1 {
+
+        font-size: 30px;
+
+    }
+
+    .doctor-actions {
+
+        flex-direction: column;
+        gap: 15px;
+
+    }
+
+    .doctor-action-btn {
+
+        width: 100%;
+        max-width: 320px;
+
+    }
+
+}
