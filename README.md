@@ -404,7 +404,7 @@ Potential improvements for the project include:
 
 ## 👨‍💻 Developer
 
-**Developed by: Ayon M.**
+**Developed by: Ayon Mondal.**
 
 GitHub: https://github.com/Ayon007-glitch
 
