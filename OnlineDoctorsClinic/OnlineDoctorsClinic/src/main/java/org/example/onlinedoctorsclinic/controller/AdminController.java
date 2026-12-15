@@ -15,7 +15,7 @@ import java.nio.file.Path;
 
 @RestController
 @RequestMapping("/admin")
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = {"http://localhost:5173", "https://online-doctors-clinic.pages.dev"})
 public class AdminController {
 
     private final DoctorRequestService doctorRequestService;
@@ -97,3 +97,4 @@ public class AdminController {
                 .body(resource);
     }
 }
+

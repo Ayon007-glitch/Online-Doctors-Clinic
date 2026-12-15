@@ -10,7 +10,7 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/contact")
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = {"http://localhost:5173", "https://online-doctors-clinic.pages.dev"})
 public class ContactMessageController {
 
     @Autowired
