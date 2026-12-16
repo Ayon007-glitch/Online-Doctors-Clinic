@@ -2,9 +2,9 @@
 
 **A Full-Stack Online Healthcare and Doctor Appointment Management Platform**
 
-Online Doctors Clinic is a full-stack web application designed to connect patients with doctors and simplify the process of managing healthcare appointments. The platform provides separate dashboards and functionalities for Patients, Doctors, and Administrators.
+Online Doctors Clinic is a full-stack web application designed to connect patients with doctors and simplify healthcare appointment management. It provides separate dashboards and functionalities for Patients, Doctors, and Administrators.
 
-Patients can explore doctors, create accounts, book appointments, manage their profiles, and make online payments. Doctors can manage their profiles, availability, and appointments, while administrators can manage doctors, users, applications, appointments, and clinic activities.
+Patients can register, explore doctors, book appointments, manage their profiles, and make online payments. Doctors can manage their profiles, availability, and appointments, while administrators can manage users, doctors, applications, appointments, and clinic activities.
 
 ---
 
@@ -16,7 +16,12 @@ Patients can explore doctors, create accounts, book appointments, manage their p
 | Backend API | https://online-doctors-clinic.onrender.com |
 | GitHub Repository | https://github.com/Ayon007-glitch/Online-Doctors-Clinic |
 
-**Note:** The backend is hosted on Render's free instance, which may take some time to respond after a period of inactivity. Razorpay is configured in test mode.
+**Deployment Information:**
+- Frontend is hosted on Cloudflare Pages.
+- Backend is hosted on Render.
+- Production database is hosted on TiDB Cloud.
+- The backend uses a free Render instance, which may take some time to respond after inactivity.
+- Razorpay is currently configured in test mode.
 
 ---
 
@@ -33,6 +38,7 @@ Patients can explore doctors, create accounts, book appointments, manage their p
 - Update personal profile information.
 - Change account password.
 - Online payment integration using Razorpay.
+- Appointment acceptance email notifications.
 
 ### 👨‍⚕️ 2. Doctor Module
 
@@ -41,7 +47,7 @@ Patients can explore doctors, create accounts, book appointments, manage their p
 - Manage doctor profile information.
 - View patient appointments.
 - Manage appointment availability.
-- Track and manage appointment requests.
+- Accept or manage appointment requests.
 
 ### 🛡️ 3. Admin Module
 
@@ -60,16 +66,15 @@ Patients can explore doctors, create accounts, book appointments, manage their p
 - Separate dashboards for Patients, Doctors, and Admins.
 - Contact and enquiry functionality.
 - Online appointment management.
-- Email configuration for application notifications.
 - REST API-based frontend and backend communication.
 - Cloud-based application deployment.
+- Email notification integration using Google Apps Script.
 
 ---
 
 ## 🛠️ Technologies Used
 
 ### Frontend
-
 - React.js
 - JavaScript
 - HTML5
@@ -77,8 +82,7 @@ Patients can explore doctors, create accounts, book appointments, manage their p
 - Vite
 
 ### Backend
-
-- Java
+- Java 21
 - Spring Boot
 - Spring Data JPA
 - Spring Security
@@ -87,22 +91,24 @@ Patients can explore doctors, create accounts, book appointments, manage their p
 - RESTful APIs
 
 ### Database
-
 - MySQL
 - TiDB Cloud (MySQL-compatible database)
 
 ### Payment Integration
-
 - Razorpay (Test Mode)
 
-### Cloud Deployment
+### Email Notification Integration
+- Google Apps Script
+- Gmail
+- Java HTTP Client
+- HTTPS REST communication
 
+### Cloud Deployment
 - Cloudflare Pages – Frontend Hosting
 - Render – Backend Hosting
 - TiDB Cloud – Database Hosting
 
 ### Development Tools
-
 - Visual Studio Code
 - IntelliJ IDEA
 - MySQL Workbench
@@ -117,36 +123,53 @@ Patients can explore doctors, create accounts, book appointments, manage their p
 The application follows a full-stack client-server architecture.
 
 ```text
-                 PATIENT / DOCTOR / ADMIN
-                            |
-                            |
-                            v
-                  REACT FRONTEND
-                     (Vite)
-                            |
-                            |
-                      REST API
-                            |
-                            v
-                 SPRING BOOT BACKEND
-                            |
-             +--------------+--------------+
-             |              |              |
-             v              v              v
-         SPRING DATA     SPRING         RAZORPAY
-             JPA         SECURITY       PAYMENT
-             |
-             |
-             v
-          TiDB CLOUD
-        (MySQL Compatible)
+             PATIENT / DOCTOR / ADMIN
+                       |
+                       v
+                REACT FRONTEND
+                    (Vite)
+                       |
+                       v
+                  REST APIs
+                       |
+                       v
+              SPRING BOOT BACKEND
+                       |
+          +------------+-------------+
+          |            |             |
+          v            v             v
+      SPRING DATA   SPRING        RAZORPAY
+         JPA        SECURITY      PAYMENT
+          |
+          v
+       TiDB CLOUD
+   (MySQL Compatible)
+
+
+          APPOINTMENT ACCEPTANCE
+                    |
+                    v
+             SPRING BOOT
+               BACKEND
+                    |
+             HTTPS POST REQUEST
+                    |
+                    v
+            GOOGLE APPS SCRIPT
+                    |
+                    v
+             ADMIN GMAIL ACCOUNT
+                    |
+                    v
+          PATIENT EMAIL NOTIFICATION
 ```
 
-**Deployment Architecture:**
+### Deployment Architecture
 
 - Frontend: Cloudflare Pages
 - Backend: Render
 - Database: TiDB Cloud
+- Email service: Google Apps Script using Gmail
 
 ---
 
@@ -192,6 +215,8 @@ Online_Doctor_clinic_project/
 └── README.md
 ```
 
+**Note:** The local `application.properties` file contains private configuration and is excluded from Git tracking.
+
 ---
 
 ## ⚙️ Installation and Setup
@@ -202,11 +227,11 @@ Follow these steps to run the project locally.
 
 Install the following software:
 
-- Java JDK (compatible with your Spring Boot configuration).
-- Node.js and npm.
-- MySQL Server or a compatible TiDB database.
-- Git.
-- Visual Studio Code or IntelliJ IDEA.
+- Java JDK 21
+- Node.js and npm
+- MySQL Server or a compatible TiDB database
+- Git
+- Visual Studio Code or IntelliJ IDEA
 
 ### 1. Clone the Repository
 
@@ -246,6 +271,12 @@ The frontend will normally be available at:
 http://localhost:5173
 ```
 
+To create a production build:
+
+```bash
+npm run build
+```
+
 ### 3. Backend Setup
 
 Open another terminal and navigate to the backend directory:
@@ -254,7 +285,7 @@ Open another terminal and navigate to the backend directory:
 cd OnlineDoctorsClinic/OnlineDoctorsClinic
 ```
 
-Configure your database connection and application credentials before starting the backend.
+Configure the database connection and required application credentials before starting the backend.
 
 Run the Spring Boot application on Windows PowerShell:
 
@@ -274,39 +305,63 @@ The backend will normally run at:
 http://localhost:8080
 ```
 
+To build the backend:
+
+```powershell
+.\mvnw.cmd clean package -DskipTests
+```
+
 ---
 
 ## 🔐 Environment Configuration
 
-The backend requires database, email, and payment gateway credentials.
+The backend requires database, payment, and email configuration.
 
-Configure these values using environment variables or your local, untracked `application.properties` file.
+Use environment variables for production configuration on Render. For local development, use an untracked `application.properties` file.
 
 ### Database Configuration
 
 | Environment Variable | Description |
 |---|---|
-| SPRING_DATASOURCE_URL | Database connection URL |
-| SPRING_DATASOURCE_USERNAME | Database username |
-| SPRING_DATASOURCE_PASSWORD | Database password |
+| `SPRING_DATASOURCE_URL` | Database connection URL |
+| `SPRING_DATASOURCE_USERNAME` | Database username |
+| `SPRING_DATASOURCE_PASSWORD` | Database password |
+| `SPRING_JPA_HIBERNATE_DDL_AUTO` | Hibernate schema management configuration |
 
 ### Razorpay Configuration
 
 | Environment Variable | Description |
 |---|---|
-| RAZORPAY_KEY_ID | Razorpay API Key ID |
-| RAZORPAY_KEY_SECRET | Razorpay API Secret |
+| `RAZORPAY_KEY_ID` | Razorpay API Key ID |
+| `RAZORPAY_KEY_SECRET` | Razorpay API Secret |
 
-### Email Configuration
+### Google Apps Script Email Configuration
+
+The application uses Google Apps Script to send appointment acceptance notifications through the administrator's Gmail account.
+
+This approach uses HTTPS communication between the Spring Boot backend and Google Apps Script instead of relying on direct SMTP connections from Render.
 
 | Environment Variable | Description |
 |---|---|
-| SPRING_MAIL_HOST | SMTP server hostname |
-| SPRING_MAIL_USERNAME | Email account username |
-| SPRING_MAIL_PASSWORD | Email app password |
-| SPRING_MAIL_PORT | SMTP server port |
+| `GOOGLE_APPS_SCRIPT_URL` | Deployed Google Apps Script Web App URL |
+| `GOOGLE_APPS_SCRIPT_SECRET` | Private shared secret used to authenticate backend requests |
+
+**Email notification workflow:**
+
+1. A doctor accepts a patient appointment.
+2. The backend updates the appointment status to `ACCEPTED`.
+3. The backend sends an HTTPS POST request to Google Apps Script.
+4. Google Apps Script validates the shared secret.
+5. Gmail sends the appointment acceptance email to the patient's registered email address.
+
+The email includes appointment-related information.
+
+The appointment acceptance is saved independently of email delivery, so an email failure should not undo the appointment status update.
+
 
 ### JPA Configuration
+
+Example local configuration:
 
 ```properties
 spring.jpa.hibernate.ddl-auto=update
@@ -315,13 +370,15 @@ spring.jpa.show-sql=true
 spring.jpa.database-platform=org.hibernate.dialect.MySQLDialect
 ```
 
-**Important Security Notice:**
+### Security Notice
 
 - Never upload database passwords to GitHub.
 - Never expose Razorpay secret keys.
-- Never upload Google app passwords or email credentials.
+- Never upload Gmail app passwords or other email credentials.
+- Never commit the private Google Apps Script shared secret.
 - Keep sensitive configuration files out of public repositories.
 - Configure production credentials through Render Environment Variables.
+- Do not share the deployed Apps Script URL and secret together publicly.
 
 ---
 
@@ -333,10 +390,32 @@ Features include:
 
 - Razorpay payment gateway integration.
 - Test mode payment processing.
-- Secure API credential configuration.
+- API credential configuration.
 - Online payment workflow.
 
-**Note:** Razorpay is currently configured in test mode. Real payments require the appropriate live credentials and production configuration.
+**Note:** Razorpay is currently configured in test mode. Real payments require appropriate live credentials and production configuration.
+
+---
+
+## 📧 Email Notification Integration
+
+The application includes an appointment acceptance email notification integration using Google Apps Script and Gmail.
+
+### Why Google Apps Script?
+
+The backend is hosted on Render's free instance. Direct SMTP connections can fail because outbound SMTP connections may be restricted.
+
+Google Apps Script provides an HTTPS-based approach for sending email through the administrator's Gmail account.
+
+### Email Notification Process
+
+- A doctor accepts an appointment.
+- The backend saves the appointment as accepted.
+- The backend sends appointment details to the deployed Apps Script Web App.
+- Apps Script validates the private shared secret.
+- Gmail sends the notification to the patient's registered email address.
+
+The email sender is the administrator's Gmail account, while the recipient is the patient's email address.
 
 ---
 
@@ -350,12 +429,12 @@ The application currently uses the following main tables:
 
 | Table Name | Purpose |
 |---|---|
-| user | Stores patient information |
-| doctor | Stores doctor information |
-| appointment | Stores appointment details |
-| doctor_availability | Manages doctor availability |
-| doctor_request | Stores doctor registration requests |
-| contact_message | Stores contact enquiries |
+| `user` | Stores patient and user information |
+| `doctor` | Stores doctor information |
+| `appointment` | Stores appointment details |
+| `doctor_availability` | Manages doctor availability |
+| `doctor_request` | Stores doctor registration requests |
+| `contact_message` | Stores contact enquiries |
 
 Hibernate is configured to manage database schema updates.
 
@@ -370,8 +449,15 @@ The application is deployed using cloud hosting services.
 | React Frontend | Cloudflare Pages |
 | Spring Boot Backend | Render |
 | Database | TiDB Cloud |
+| Email Notifications | Google Apps Script and Gmail |
 
-The frontend communicates with the backend through REST APIs, while the backend handles business logic, authentication, database operations, and payment integration.
+### Live Deployment Links
+
+- Website: https://online-doctors-clinic.pages.dev
+- Backend: https://online-doctors-clinic.onrender.com
+- Repository: https://github.com/Ayon007-glitch/Online-Doctors-Clinic
+
+The frontend communicates with the backend through REST APIs. The backend handles business logic, authentication, database operations, payment integration, and email notification requests.
 
 ---
 
@@ -384,6 +470,7 @@ The main objectives of Online Doctors Clinic are:
 - To provide separate facilities for patients, doctors, and administrators.
 - To improve appointment and availability management.
 - To integrate online payment functionality.
+- To provide appointment-related email notifications.
 - To provide a convenient and accessible digital healthcare platform.
 
 ---
@@ -392,19 +479,19 @@ The main objectives of Online Doctors Clinic are:
 
 Potential improvements for the project include:
 
-- Online video consultations.
 - Appointment reminders and notifications.
 - Advanced doctor search and filtering.
 - Medical history management.
 - Prescription management.
 - Enhanced analytics for administrators.
 - Improved payment verification and transaction management.
+- Additional notification and communication features.
 
 ---
 
 ## 👨‍💻 Developer
 
-**Developed by: Ayon Mondal.**
+**Developed by: Ayon Mondal**
 
 GitHub: https://github.com/Ayon007-glitch
 
