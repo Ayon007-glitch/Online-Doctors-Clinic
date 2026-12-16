@@ -6,6 +6,7 @@ import com.razorpay.RazorpayClient;
 import com.razorpay.RazorpayException;
 import com.razorpay.Utils;
 import org.json.JSONObject;
+import org.json.JSONArray;
 import org.example.onlinedoctorsclinic.dto.ApiResponse;
 import org.example.onlinedoctorsclinic.dto.PatientDashboardDTO;
 import org.example.onlinedoctorsclinic.entity.Appointment;
@@ -14,12 +15,15 @@ import org.example.onlinedoctorsclinic.repository.AppointmentRepository;
 import org.example.onlinedoctorsclinic.repository.DoctorRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.mail.SimpleMailMessage;
-import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.time.Duration;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -44,8 +48,16 @@ public class AppointmentService {
     @Autowired
     private DoctorRepository doctorRepository;
 
-    @Autowired
-    private JavaMailSender mailSender;
+    @Value("${GOOGLE_APPS_SCRIPT_URL:}")
+    private String googleAppsScriptUrl;
+
+    @Value("${GOOGLE_APPS_SCRIPT_SECRET:}")
+    private String googleAppsScriptSecret;
+
+    private final HttpClient httpClient = HttpClient.newBuilder()
+            .connectTimeout(Duration.ofSeconds(10))
+            .followRedirects(HttpClient.Redirect.NORMAL)
+            .build();
 
     @Value("${razorpay.key.id}")
     private String razorpayKeyId;
@@ -642,13 +654,8 @@ public class AppointmentService {
             Appointment appointment,
             Doctor doctor) {
 
-        SimpleMailMessage mail = new SimpleMailMessage();
-
-        mail.setTo(appointment.getPatientEmail());
-        mail.setSubject(
-                "Appointment Confirmed - Appointment #" +
-                        appointment.getId()
-        );
+        String subject = "Appointment Confirmed - Appointment #" +
+                appointment.getId();
 
         String appointmentTime = appointment.getAppointmentTime();
 
@@ -739,9 +746,74 @@ public class AppointmentService {
         emailText.append("Best Regards,\n");
         emailText.append("YourDoctorNow Team");
 
-        mail.setText(emailText.toString());
+        // Email failures must not roll back a successfully accepted appointment.
+        if (googleAppsScriptUrl == null || googleAppsScriptUrl.isBlank() ||
+                googleAppsScriptSecret == null || googleAppsScriptSecret.isBlank()) {
+            System.err.println(
+                    "Appointment email skipped: Google Apps Script environment variables are not configured."
+            );
+            return;
+        }
 
-        mailSender.send(mail);
+        if (appointment.getPatientEmail() == null ||
+                appointment.getPatientEmail().isBlank()) {
+            System.err.println(
+                    "Appointment email skipped: patient email is missing. Appointment ID: " +
+                            appointment.getId()
+            );
+            return;
+        }
+
+        try {
+            JSONObject payload = new JSONObject();
+            payload.put("secret", googleAppsScriptSecret);
+            payload.put("to", appointment.getPatientEmail());
+            payload.put("subject", subject);
+            payload.put("body", emailText.toString());
+
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create(googleAppsScriptUrl))
+                    .timeout(Duration.ofSeconds(30))
+                    .header("Content-Type", "application/json")
+                    .POST(HttpRequest.BodyPublishers.ofString(payload.toString()))
+                    .build();
+
+            HttpResponse<String> response = httpClient.send(
+                    request,
+                    HttpResponse.BodyHandlers.ofString()
+            );
+
+            if (response.statusCode() < 200 || response.statusCode() >= 300) {
+                System.err.println(
+                        "Google Apps Script email request failed. HTTP " +
+                                response.statusCode() + ": " + response.body()
+                );
+                return;
+            }
+
+            JSONObject result = new JSONObject(response.body());
+            if (result.optBoolean("success", false)) {
+                System.out.println(
+                        "Appointment acceptance email sent to patient. Appointment ID: " +
+                                appointment.getId()
+                );
+            } else {
+                System.err.println(
+                        "Google Apps Script could not send appointment email. Response: " +
+                                result.optString("message", "Unknown error")
+                );
+            }
+
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            System.err.println(
+                    "Google Apps Script email request was interrupted: " + e.getMessage()
+            );
+        } catch (Exception e) {
+            System.err.println(
+                    "Google Apps Script email sending failed: " + e.getMessage()
+            );
+        }
     }
 
     // GENERATE ONLINE MEETING LINK
