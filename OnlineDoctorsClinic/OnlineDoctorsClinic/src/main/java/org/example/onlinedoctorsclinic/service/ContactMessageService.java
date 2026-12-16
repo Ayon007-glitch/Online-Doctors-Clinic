@@ -2,11 +2,17 @@ package org.example.onlinedoctorsclinic.service;
 
 import org.example.onlinedoctorsclinic.entity.ContactMessage;
 import org.example.onlinedoctorsclinic.repository.ContactMessageRepository;
+import org.json.JSONObject;
+
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.mail.SimpleMailMessage;
-import org.springframework.mail.javamail.JavaMailSender;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -16,8 +22,16 @@ public class ContactMessageService {
     @Autowired
     private ContactMessageRepository repository;
 
-    @Autowired
-    private JavaMailSender mailSender;
+    @Value("${GOOGLE_APPS_SCRIPT_URL:}")
+    private String googleAppsScriptUrl;
+
+    @Value("${GOOGLE_APPS_SCRIPT_SECRET:}")
+    private String googleAppsScriptSecret;
+
+    private final HttpClient httpClient = HttpClient.newBuilder()
+            .connectTimeout(Duration.ofSeconds(10))
+            .followRedirects(HttpClient.Redirect.NORMAL)
+            .build();
 
     // Save a new contact message
     public ContactMessage saveMessage(ContactMessage message) {
@@ -37,30 +51,114 @@ public class ContactMessageService {
                         new RuntimeException("Contact message not found"));
     }
 
-    // Reply to a contact message through email
+    // Reply to a contact message through Google Apps Script
     public ContactMessage replyToMessage(long id, String reply) {
 
         ContactMessage message = getMessageById(id);
 
-        SimpleMailMessage mail = new SimpleMailMessage();
+        if (reply == null || reply.isBlank()) {
+            throw new IllegalArgumentException("Reply cannot be empty");
+        }
 
-        mail.setTo(message.getEmail());
-        mail.setSubject("Re: " + message.getSubject());
-        mail.setText(
+        if (message.getEmail() == null || message.getEmail().isBlank()) {
+            throw new IllegalArgumentException(
+                    "Patient email address is missing"
+            );
+        }
+
+        if (googleAppsScriptUrl == null ||
+                googleAppsScriptUrl.isBlank() ||
+                googleAppsScriptSecret == null ||
+                googleAppsScriptSecret.isBlank()) {
+
+            throw new IllegalStateException(
+                    "Google Apps Script environment variables are not configured."
+            );
+        }
+
+        String subject = "Re: " + message.getSubject();
+
+        String emailBody =
                 "Hello " + message.getName() + ",\n\n" +
-                        reply +
-                        "\n\nBest Regards,\nOnline Doctors Clinic"
-        );
+                        reply.trim() +
+                        "\n\nBest Regards,\nOnline Doctors Clinic";
 
-        // Send email first
-        mailSender.send(mail);
+        try {
 
-        // Save reply after successful email sending
-        message.setAdminReply(reply);
-        message.setStatus("REPLIED");
-        message.setRepliedAt(LocalDateTime.now());
+            // Prepare the same JSON payload used by AppointmentService
+            JSONObject payload = new JSONObject();
 
-        return repository.save(message);
+            payload.put("secret", googleAppsScriptSecret);
+            payload.put("to", message.getEmail());
+            payload.put("subject", subject);
+            payload.put("body", emailBody);
+
+            // Send request to Google Apps Script
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create(googleAppsScriptUrl))
+                    .timeout(Duration.ofSeconds(30))
+                    .header("Content-Type", "application/json")
+                    .POST(HttpRequest.BodyPublishers.ofString(
+                            payload.toString()
+                    ))
+                    .build();
+
+            HttpResponse<String> response = httpClient.send(
+                    request,
+                    HttpResponse.BodyHandlers.ofString()
+            );
+
+            if (response.statusCode() < 200 ||
+                    response.statusCode() >= 300) {
+
+                throw new IllegalStateException(
+                        "Google Apps Script request failed. HTTP " +
+                                response.statusCode() + ": " + response.body()
+                );
+            }
+
+            JSONObject result = new JSONObject(response.body());
+
+            if (!result.optBoolean("success", false)) {
+                throw new IllegalStateException(
+                        "Email sending failed: " +
+                                result.optString("message", "Unknown error")
+                );
+            }
+
+            System.out.println(
+                    "Contact reply email successfully sent to: " +
+                            message.getEmail()
+            );
+
+            // Save reply only after successful email delivery response
+            message.setAdminReply(reply.trim());
+            message.setStatus("REPLIED");
+            message.setRepliedAt(LocalDateTime.now());
+
+            return repository.save(message);
+
+        } catch (InterruptedException e) {
+
+            Thread.currentThread().interrupt();
+
+            throw new IllegalStateException(
+                    "Google Apps Script email request was interrupted.",
+                    e
+            );
+
+        } catch (Exception e) {
+
+            System.err.println(
+                    "Contact reply email failed: " + e.getMessage()
+            );
+
+            throw new IllegalStateException(
+                    "Unable to send contact reply email: " +
+                            e.getMessage(),
+                    e
+            );
+        }
     }
 
     // Update message status
@@ -70,6 +168,7 @@ public class ContactMessageService {
 
         if (!List.of("NEW", "IN_PROGRESS", "REPLIED", "RESOLVED")
                 .contains(status)) {
+
             throw new IllegalArgumentException("Invalid status");
         }
 
