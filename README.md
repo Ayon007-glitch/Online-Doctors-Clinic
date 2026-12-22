@@ -491,7 +491,7 @@ Potential improvements for the project include:
 
 ## 👨‍💻 Developer
 
-**Developed by: Ayon Mondal**
+**Developed by: Ayon Mondal and Rajanya Saha**
 
 GitHub: https://github.com/Ayon007-glitch
 
