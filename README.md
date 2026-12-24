@@ -1,7 +1,6 @@
 # 🏥 YourDoctorNow
 A Full-Stack Online Healthcare and Doctor Appointment Management Platform
 
-**A Full-Stack Online Healthcare and Doctor Appointment Management Platform**
 
 Online Doctors Clinic is a full-stack web application designed to connect patients with doctors and simplify healthcare appointment management. It provides separate dashboards and functionalities for Patients, Doctors, and Administrators.
 
